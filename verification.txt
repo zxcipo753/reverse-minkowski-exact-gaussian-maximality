@@ -1,0 +1,35 @@
+EXACT constants (12),(17)-(25) and cutoff crossover at rank 124 passed
+EXACT (41) n=2 minimum 0.0029174047452 at k=999
+EXACT (41) n=26 minimum 0.00954423424992 at k=628
+EXACT 9300 cells (744 endpoints), 372 width intervals; a>=5 both groups passed
+EXACT n=27 at pi: (39) RHS-LHS < -0.009; scalar exclusion stops
+EXACT (28)-(29),(34) E=0.57389432057449 S=0.68207729180614 ratio=0.84139191770308
+DEC K0=7.1852633542899 transfer=10.784942552339 crude upper=10.793157537801
+EXACT Hermite jets/Blaschke orders 1,2,3; (31)-(33) witness C_7.192=1000000
+EXACT fixed K=7.192: bounded-mass allowance and transfer slack > 0.007 at C=10.8
+EXACT (48) strict concavity endpoint and derivative bounds passed
+DEC transition and extreme log-rank probes passed
+DEC (39) RHS-LHS at pi n=26: +0.0129214837411
+DEC (39) RHS-LHS at pi n=27: -0.0095243874709
+DEC duality, joint scalar/shape/mixed derivatives (35)-(38) passed
+DEC (1)-(9) one-dimensional stationary precision 2.3278440496361; curvature, parity, MGF passed
+DEC (9)-(14) uniform interval, 16 signed modes x 44 degrees x 3 radii passed
+EXACT (15)-(21) normalized D4 root-shell fixture; DEC first-shell/Jensen checks
+EXACT (44)-(50) endpoints, A* minors bound through n=256; DEC threshold probes to 10^20
+EXACT A2        n=2 Nmin=6 F/F_Z at rounded pi 0.884965824859 (display rounded)
+EXACT A26       n=26 Nmin=702 F/F_Z at rounded pi 0.630892437273 (display rounded)
+EXACT D3        n=3 Nmin=12 F/F_Z at rounded pi 0.819994727284 (display rounded)
+EXACT D26       n=26 Nmin=1300 F/F_Z at rounded pi 0.686860143439 (display rounded)
+EXACT D64       n=64 Nmin=8064 F/F_Z at rounded pi 0.710721520555 (display rounded)
+EXACT E8        n=8 Nmin=240 F/F_Z at rounded pi 0.484330039091 (display rounded)
+EXACT BW16      n=16 Nmin=4320 F/F_Z at rounded pi 0.255875962406 (display rounded)
+EXACT Lambda15  n=15 Nmin=2340 F/F_Z at rounded pi 0.286499790867 (display rounded)
+EXACT Lambda23  n=23 Nmin=93150 F/F_Z at rounded pi 0.141645342772 (display rounded)
+EXACT Leech     n=24 Nmin=196560 F/F_Z at rounded pi 0.126670149666 (display rounded)
+EXACT 364 named theta comparisons incl. tails, smoothing endpoint brackets and 7.2 samples
+DEC normalized D_n product formula n=320..10^24 at pi, 7.2, 10.8, 13 log n
+EXACT (26) 40 random flag shears up to n=666; (42)-(43) boxes incl. equality
+CONTROL det-one diag(2/3,3/2) fails stability and beats Z^2 as expected
+CEGAR seed=261029238 attempted=44570 retained={2: 14857, 3: 6823} filtered=22890 stops={6: 14613, 12: 5847, 24: 703, 48: 512, 96: 5}
+CEGAR smallest certified relative lower gap 4.4805654e-32 at index 5343 (n=2); unresolved=0
+PASS. Finite certificates and diagnostics only; the general proofs are in the manuscript.

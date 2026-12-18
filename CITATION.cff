@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript using the preferred citation below."
+type: software
+title: "Self-Contained Exact Gaussian Mass Maximality for Stable Lattices at Logarithmic Widths and Through Rank 26"
+version: "1.0.0"
+date-released: "2026-12-18"
+authors:
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+    # affiliations: []
+  - given-names: Qian
+    family-names: Peng
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: qianpeng@student.unimelb.edu.au
+    # affiliations: []
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+preferred-citation:
+  type: unpublished
+  title: "Self-Contained Exact Gaussian Mass Maximality for Stable Lattices at Logarithmic Widths and Through Rank 26"
+  authors:
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - given-names: Qian
+      family-names: Peng
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: qianpeng@student.unimelb.edu.au
+  year: 2026
+  date-released: "2026-12-18"
+  version: "1.0.0"
+keywords:
+  - geometry of numbers
+  - stable lattices
+  - Gaussian mass
+  - reverse Minkowski inequality

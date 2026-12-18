@@ -1,0 +1,1500 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in,top=1.04in,bottom=1.07in,headheight=15pt]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Self-Contained Exact Gaussian Mass Maximality for Stable Lattices at Logarithmic Widths and Through Rank 26},pdfauthor={Peiwei Wu and Qian Peng},pdfsubject={Gaussian sums on Euclidean lattices}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathbb D}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\thz}{\Theta_{\Z}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\dist}{dist}
+\pagestyle{myheadings}
+\markright{\small\textsc{Peiwei Wu and Qian Peng}\qquad Gaussian mass on stable lattices}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{\bfseries Self-Contained Exact Gaussian Mass\\Maximality for Stable Lattices at\\Logarithmic Widths and Through Rank 26}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose every nonzero sublattice of a rank-$n$ Euclidean lattice $L$ has
+covolume at least one. We prove that $\sum_{x\in L}\exp(-a\norm{x}^2)$ is
+at most the corresponding sum on $\Z^n$ whenever
+$\max\{a,\pi^2/a\}\ge\min\{(n+2)/2,13\log n\}$. Only isometric copies
+of $\Z^n$ attain equality. For all sufficiently large $n$, the coefficient
+$13$ can be replaced by $10.8$, and the mass at $7.2\log n$ is at most
+$3/2$. We obtain these estimates by combining polynomial approximation of
+lattice characters with a determinant-weighted moment bound at a local
+maximum. A separate argument varies shape and width together and uses
+integrality of the primal--dual pairing. It proves the exact comparison
+at every width through rank $26$, without an integral Gram matrix
+assumption. We also prove an exact determinant-normalized smoothing
+comparison for errors up to $2n^{-12}$ and determine the sharp window
+of squared lengths containing at most $2n$ nonzero vectors for $n\ge20$.
+\end{abstract}
+
+\section{The comparison problem}
+
+Minkowski's first theorem forces a short vector when the covolume is
+small. In the reverse direction, lower bounds on the covolumes of
+\emph{all} sublattices restrict how many short vectors can occur. The
+question here is more precise: when do these bounds make the integer
+lattice the unique maximizer of the entire Gaussian sum? A bound by a
+constant does not answer this question. At $a=13\log n$, for example,
+the integer sum exceeds one by only $(2+o(1))n^{-12}$.
+
+\subsection{Conventions and results}
+
+A lattice $L$ is the integer span of linearly independent vectors in a
+real Euclidean space. We work in its real span $V$, of dimension
+$n=\rank L$, identified isometrically with $\R^n$. For a basis matrix
+$B$ of any sublattice $M$, its determinant means its covolume in its own
+span, $\det M=\sqrt{\det(B\trans B)}$. Set $\det\{0\}=1$. Unless
+otherwise stated ranks are positive. The dual and the first minimum are
+\[
+ L^*=\{y\in V:\ip{y}{x}\in\Z\text{ for every }x\in L\},\qquad
+ \lambda_1(L)=\min_{0\ne x\in L}\norm{x}.
+\]
+For a basis $B$ of $L$, the dual basis is $B^{-\mathsf T}$ in orthonormal
+coordinates. Thus $\det L^*=1/\det L$. The determinant-one normalization is
+$(\det L)^{-1/n}L$.
+
+We call $L$ \emph{weakly stable} if $\det M\ge1$ for every nonzero
+sublattice $M\subseteq L$, including $L$ itself. It is \emph{stable} if
+it is weakly stable and $\det L=1$, and \emph{strictly stable} if it is
+stable and $\det M>1$ whenever $0<\rank M<n$. In particular, weak
+stability gives $\lambda_1(L)\ge1$. These conditions do not require
+integral inner products. Write $L\cong J$ for equality up to a linear
+isometry of the spans.
+
+All logarithms are natural. For width $s>0$ use the exponent $a=\pi/s^2$
+and its reciprocal parameter $a^\vee=\pi^2/a$, corresponding to $1/s$.
+Write
+\[
+ \rho_s(L)=\Theta_L(a)=\sum_{x\in L}e^{-a\norm{x}^2},\qquad
+ F_L(a)=\Theta_L(a)-1,\qquad \Theta_{\Z^n}(a)=\thz(a)^n.
+\]
+Thus logarithmic scale refers to the exponent, not to $s$ itself.
+
+\begin{mainthm}[Exact comparison]\label{thm:main}
+Let $L$ be weakly stable of rank $n\ge2$ and $a>0$. Then
+\[
+ \boxed{\quad \Theta_L(a)\le\Theta_{\Z^n}(a)\quad\text{if}\quad
+ \max(a,\pi^2/a)\ge\min\!\left\{\frac{n+2}{2},\,13\log n\right\}.\quad}
+\]
+For all sufficiently large $n$, one can replace $13$ by $10.8$.
+For $n\le26$ the comparison holds at every $a>0$. In each assertion
+equality holds if and only if $L\cong\Z^n$.
+\end{mainthm}
+
+In rank one the same conclusion holds at every width: the spacing is at
+least one, and every nonzero term decreases strictly with the spacing.
+For $n\ge2$ the logarithmic term in the explicit minimum first wins at
+$124$: compare ranks $123,124$ and use concavity of
+$13\log x-(x+2)/2$, which decreases for $x>26$.
+
+\begin{mainthm}[Bounded mass]\label{thm:mass}
+For each fixed $K>7.191$ there is a constant $C_K>0$ such that every
+weakly stable rank-$n$ lattice satisfies, for $0<q<1$,
+\[
+ F_L\bigl(K\log(1/q)+C_K\bigr)\le 8\bigl((1-q)^{-n}-1\bigr).
+\]
+In particular, for all sufficiently large $n$,
+$\Theta_L(7.2\log n)\le3/2$.
+\end{mainthm}
+
+For any lattice $J$ use the determinant parameter of Dadush and Regev
+\cite[Definition 5.1]{DR} and the smoothing parameter of Micciancio
+and Regev \cite{MR}, respectively:
+\[
+ h(J)=\max_{0\ne M\subseteq J^*}(\det M)^{-1/\rank M},\qquad
+ F_{J^*}\bigl(\pi\eta_\varepsilon(J)^2\bigr)=\varepsilon\quad(\varepsilon>0).
+\]
+The maximum is attained by the discreteness argument in
+Section~\ref{sec:algebra}. The positive solution is unique: $F$ is
+continuous, decreases strictly to zero and tends to infinity at zero
+by considering arbitrarily many terms. We prove
+$\eta_\varepsilon(J)\le h(J)\eta_\varepsilon(\Z^n)$ for
+$0<\varepsilon\le2n^{-12}$, with the optimal multiplier one, in
+Section~\ref{sec:geometry}.
+
+Our last result is independent of Gaussian estimates. Let
+$N_L(R)=\#\{0\ne x\in L:\norm{x}^2\le R\}$ and write $N_L(R^-)$ for
+the count with strict inequality. Put
+\[
+ \phi(u)=u\log(1+1/u)-\log(1+u),\qquad R_n=\frac{n}{n+1}(n+1)^{1/n}.
+\]
+\begin{mainthm}[Near-unit shell]\label{thm:shell}
+If $L$ is weakly stable, then $N_L(e^{\phi(u)})\le2(1+u)n$ for
+$0<u\le1/20$. For $n\ge20$, one has $N_L(R_n^-)\le2n$, whereas some
+stable rank-$n$ lattice has $N_L(R_n)\ge2n+2$.
+\end{mainthm}
+
+\subsection{Precedents and distinctions}
+
+Dadush and Regev proposed the Reverse Minkowski Conjecture on June 22,
+2016 \cite[Conjectures 1.1 and 3.1]{DR}. Their formulation asks for
+polylogarithmic control of determinant-normalized smoothing, equivalently
+a counting estimate. Pointwise domination by $\Z^n$ for every exponent
+is a stronger question. Regev and Stephens-Davidowitz (RSD) explicitly
+posed it in their reverse Minkowski work, first presented at STOC 2017
+\cite[Theorems 1.2, 1.6 and Section 7]{RS}. They proved the bounded-mass
+theorem and exact maximality at both extreme widths. Their boundary
+argument builds on Shapira and Weiss's approach to stable lattices and
+local extrema in a covering problem \cite{SW,SWV}. The two classical
+tails cover all exponents when $(n+2)/2\le\pi$, hence through rank four.
+We extend that conclusion through rank~26 for arbitrary real lattices.
+
+The closest precursor is the October 2026 work of Letwin, Reis and
+Rothvoss (LRR) \cite[Sections 1, 3 and 4]{LRR}. Their Theorem 1.1
+already supplies a uniform strongly log-concave lift, with precisely the
+subgaussian constant used here. We follow their construction, including
+optimization on singular forms, division by the periodization and
+induction on the complement. We replace their ratio by a penalized
+difference. The shift inequality and its parity proof are due to RSD
+\cite[Theorem 2.1 and Corollary 2.2]{Shift}. LRR's Lemma 4.3 already
+projects orthonormal characters onto polynomials and uses dimension
+counting. We weight the degree increments separately and bound the
+projections by analytic interpolation, first at one frequency and then
+at eight multiples simultaneously. Their covering theorem is stronger
+than the Euclidean consequence we record.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Estimate & Source & Sufficient condition \\
+\midrule
+$\Theta_L(a)\le3/2$ & RSD \cite{RS} & $a\ge100\pi(\log n+2)^2$ \\
+ & LRR \cite{LRR} & $a\ge2\pi e\log(3n)$ \\
+ & Theorem~\ref{thm:mass} & $a\ge7.2\log n$, eventually \\
+\midrule
+$\Theta_L(a)\le\thz(a)^n$ & RSD \cite{RS} & $\max(a,a^\vee)\ge(n+2)/2$ \\
+ & Theorem~\ref{thm:main} & $\max(a,a^\vee)\ge13\log n$ \\
+ & Theorem~\ref{thm:main} & $\max(a,a^\vee)\ge10.8\log n$, eventually \\
+ & Theorem~\ref{thm:main} & $n\le26$, all $a>0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The spectral comparison of LRR \cite[Corollary 4.4, (4.6)]{LRR}
+gives the following estimate in our variables:
+\[
+ \Theta_L(a)\le(1-e^{-a/(2\pi e)})^{-n}.
+\]
+Their proof of Theorem 1.7 uses $2\pi e\log(3n)$.
+At $2\pi e\log n$ the displayed upper bound
+tends to $e$, not $3/2$. The ratio $(2\pi e)/7.2=2.3721\ldots$ compares
+\emph{leading exponent coefficients} ($2\pi e\simeq17.08$ versus $7.2$),
+not masses or widths. The corresponding asymptotic factor in the small
+width is its square root. The order $1/\sqrt{\log n}$ was already known;
+see also the discussion in \cite[Section 1]{LRR} of the convex-geometric
+estimates of Bizeul and Paouris--Pathak \cite{Bi,PP}. Neither coefficient
+here is asserted to be optimal.
+
+It is important to distinguish the class of lattices. Integral shell
+bounds and their equality cases \cite{Int,Kshell}, unimodular smoothing
+tests \cite{BL} and results for integral unimodular lattices and codes
+\cite{Krank,Kcode,SDS} address more structured families. In particular,
+Kominers proves the all-width comparison through rank~32 for integral
+unimodular lattices and also for even unimodular lattices of rank~40.
+Our restriction to rank~26 in the all-width result is for real Gram
+matrices. Kapre's December 2026 expansion \cite{Kapre} treats normalized
+$A_n$, with exponent at mass $3/2$ equal to
+$(n+1)^{1/n}(\log(n+1)-\log z_*+O(1/n))$, $z_*\simeq0.66888$.
+That family-specific cutoff is distinct from a uniform bound and from
+the projected dual $A_n^*$ used in Theorem~\ref{thm:shell}.
+
+\paragraph{Strategy and scope.}
+Local Gaussian maxima can occur \cite{HMTVZ}; a sharp Epstein zeta
+comparison \cite{ERS} controls weighted integrals, not each exponent.
+Our fixed-width argument bounds the \emph{value} at a hypothetical
+maximum. Weighting a sample of vectors by the squared volume of their
+unit directions preserves each marginal and forces a large logarithmic
+moment. This turns excess mass at one exponent into too much mass at
+another. The all-width proof
+instead combines joint stationarity with the integer pairing between
+a lattice and its dual. Its scalar inequality is conditional on a joint
+maximum, not a universal scalar Poisson certificate of the type studied
+in \cite{Kno}. The all-width problem in arbitrary rank remains open here.
+
+The proofs are self-contained relative to elementary linear algebra,
+calculus and integration, basic Hilbert space and Fourier theory, and
+one-variable complex analysis. We derive the lattice identities and
+analytic estimates used below; in particular, no external reverse
+Minkowski bound or preprint result is a hypothesis. Section~\ref{sec:cert}
+specifies the finite rational checks, including how to reproduce them
+without any numerical library.
+
+\section{Lattice preliminaries and a uniform lift}\label{sec:algebra}
+
+\subsection{Sublattices and Gaussian periodization}
+
+The saturation of $M\subseteq L$ is $L\cap\spn M$. Its index over $M$
+is finite and divides the covolume by that index. A saturated (or
+\emph{primitive}) $M$ admits a basis extending to a basis of $L$:
+in integer basis coordinates the quotient is torsion-free, hence free
+by integer row and column reduction. In particular any determinant-one
+sublattice of a weakly stable lattice is primitive. At each rank $k$ the
+wedge products of $k$ lattice vectors lie in the discrete lattice
+$\bigwedge^k L$ (use the wedges of a basis). Their norms are precisely
+the corresponding volumes. Only finitely many values occur in any
+bounded interval. This proves attainment of minima of positive
+normalized covolumes, and thus of the maximum defining $h$.
+
+For primitive $M$ write $W=\spn M$ and let $Q$ be the orthogonal
+projection of $L$ to $W^\perp$ in $V$. Projecting the remaining basis
+vectors gives a basis of $Q$. Block triangular determinants and the
+definition of the dual give
+\[
+ \det L=\det M\det Q,\qquad Q^*=L^*\cap W^\perp.
+\]
+For example, if $N$ is primitive in $L^*$, then
+$\det(L\cap(\spn N)^\perp)=\det L\det N$. If $L$ is stable, this
+shows $\det N\ge1$, including the case of a zero-dimensional complement.
+Saturation gives the same bound for all nonzero sublattices of $L^*$.
+Thus $L^*$ is stable. This conclusion need not hold for weak stability.
+
+For a rank-$k$ lattice $M$, $y\in\spn M$ and $a>0$, periodization gives
+\[
+ \sum_{x\in M}e^{-a\norm{x+y}^2}
+ =\frac{(\pi/a)^{k/2}}{\det M}
+   \sum_{v\in M^*}e^{-\pi^2\norm{v}^2/a}e^{2\pi i\ip{v}{y}}.
+\]
+Indeed, integrate the left side against each conjugate character on a
+fundamental cell with normalized volume and unfold to the span. In one
+dimension the transform of $e^{-ax^2}$ at frequency $t$ has value
+$\sqrt{\pi/a}$ at zero and derivative $-2\pi^2t/a$ times itself by
+integration by parts. Taking products gives the claimed coefficients.
+Disjoint balls of a fixed small radius about the lattice points give
+$O_M((1+r)^k)$ points of norm at most $r$. Hence the series converge
+absolutely and locally uniformly, and Fourier uniqueness gives the
+identity. The same domination permits differentiation with polynomial
+factors for forms in compact subsets of the positive definite cone.
+All Fourier coefficients are positive, so the maximum over shifts is
+attained exactly at $y\in(M^*)^*=M$.
+
+\subsection{A penalized form of the lift construction}
+
+\begin{lemma}[Uniform lift, after Letwin--Reis--Rothvoss]\label{lem:lift}
+For weakly stable $L$ there is an even random vector $Y$ in $V$ with
+\begin{align}
+ \E e^{2\pi i\ip{v}{Y}}&=0 &&(0\ne v\in L),\label{eq:uniform}\\
+ \E e^{\ip{u}{Y}}&\le\exp\!\left(\frac{e}{4\pi}\norm{u}^2\right)
+ &&(u\in V).\label{eq:mgf}
+\end{align}
+Equivalently, the law modulo $L^*$ is uniform and the subgaussian
+variance proxy is $e/(2\pi)$.
+\end{lemma}
+\begin{proof}
+Uniformity follows from \eqref{eq:uniform} by uniqueness of Fourier
+coefficients of probability measures on the torus (trigonometric
+polynomials are uniformly dense in continuous functions). Induct on
+rank, taking $Y=0$ in dimension zero. Put $\Lambda=L^*$ and
+$\kappa=2\pi/e$. We follow \cite[Section 3]{LRR}. Their objective
+(3.5) is a variant of a quantity in \cite[Definition 5.1]{DR}.
+In their matrix variable $A_{\rm LRR}=2\pi T$, we subtract
+$\tr A_{\rm LRR}/(2e)$ from the log mass rather than dividing it by
+$\tr A_{\rm LRR}$. This fixes the curvature in the stationarity equation.
+
+For $T\succeq0$ define
+\[
+ Q_T(x)=\sup_z\{2\ip{x}{z}-\ip{z}{Tz}\},\qquad
+ Z_\Lambda(T)=\sum_{x\in\Lambda}e^{-Q_T(x)/2}.
+\]
+Off $W=\im T$ a kernel direction makes the supremum infinite. On $W$
+it is $x\trans(T|_W)^{-1}x$ by completing the square. Thus
+$Z_\Lambda(0)=1$. Maximize
+\begin{equation}\label{eq:objective}
+ \Phi(T)=\log Z_\Lambda(T)-\frac{\kappa}{2}\tr T.
+\end{equation}
+Each summand is upper semicontinuous by the supremum formula, and
+for $\norm{T}_{\rm op}\le B$, $B>0$, it is bounded by
+$e^{-\norm{x}^2/(2B)}$. Hence $Z_\Lambda$ is upper semicontinuous.
+Counting in annuli of thickness $\sqrt{\norm{T}_{\rm op}}$ gives
+$Z_\Lambda(T)=O_\Lambda((1+\sqrt{\norm{T}_{\rm op}})^n)$ for large
+$T$. The trace dominates the logarithm, so a maximum exists. At
+$T=I/\kappa$, periodization at zero, retaining also the positive nonzero
+dual terms, gives
+\[
+ Z_\Lambda(I/\kappa)>(2\pi/\kappa)^{n/2}/\det\Lambda\ge e^{n/2}.
+\]
+Thus the maximum exceeds $\Phi(0)=0$.
+
+Fix a maximizer $T\ne0$, and put $M=\Lambda\cap W$, $A=(T|_W)^{-1}$.
+Let $C_0$ be the second moment matrix under weights proportional to
+$e^{-x\trans Ax/2}$ on $M$. Vary $T$ only within its fixed image.
+Both signs of each symmetric direction $H$ on $W$ are allowed, and
+the derivative of \eqref{eq:objective} is
+$\tr((AC_0A-\kappa I_W)H)/2$. Consequently
+\begin{equation}\label{eq:stationary}
+ AC_0A=\kappa I_W.
+\end{equation}
+In particular $C_0$ is nonsingular on $W$, so $M$ spans $W$.
+
+For $y,z\in W$ write $w(y)=\sum_{x\in M}e^{-(x+y)\trans A(x+y)/2}$.
+The RSD shift inequality \cite{Shift} reads
+\begin{equation}\label{eq:shift}
+ w(y+z)w(y-z)w(0)^2\ge w(y)^2w(z)^2.
+\end{equation}
+Indeed $(x,x')\mapsto(x+x',x-x')$ bijects $M^2$ with pairs in matching
+classes modulo $2M$. Hence
+\[
+ w(u+v)w(u-v)=\sum_{c\in M/2M} f_c(u)f_c(v),\qquad
+ f_c(u)=\sum_{m\in c}e^{-(u+m/2)\trans A(u+m/2)}.
+\]
+The squared norm of the vector $(f_c(u))_c$ is $w(2u)w(0)$. Apply
+Cauchy--Schwarz with $u=(y+z)/2$, $v=(y-z)/2$. Taking logarithms in
+\eqref{eq:shift} and differentiating twice at equality $z=0$ yields
+\begin{equation}\label{eq:shift-hessian}
+ \nabla^2\log w(y)\succeq\nabla^2\log w(0).
+\end{equation}
+The even function
+\begin{equation}\label{eq:density}
+ g(y)=\frac{1}{\det M}\frac{e^{-y\trans Ay/2}}{w(y)}
+\end{equation}
+periodizes to $1/\det M$ and so is a probability density uniform modulo
+$M$. Direct differentiation gives $\nabla^2\log w(0)=-A+AC_0A$;
+by \eqref{eq:stationary} and \eqref{eq:shift-hessian},
+\begin{equation}\label{eq:curvature}
+ -\nabla^2\log g(y)=A+\nabla^2\log w(y)\succeq AC_0A=\kappa I_W.
+\end{equation}
+
+Write $g(y)=e^{-\kappa\norm{y}^2/2}h_0(y)$, where $h_0$ is even,
+log-concave and bounded by $h_0(0)$. For $u\in W$, completing the
+square gives
+\[
+ \int_W e^{\ip{u}{y}}g(y)\,dy=e^{\norm{u}^2/(2\kappa)}J(u/\kappa),
+ \qquad J(t)=\int_W e^{-\kappa\norm{y}^2/2}h_0(y+t)\,dy.
+\]
+The integrand in $J$ is jointly log-concave. To see that $J$ is
+log-concave, we give the midpoint marginal argument. In one dimension,
+if $p((x+y)/2)\ge\sqrt{f_1(x)f_2(y)}$ for the positive continuous
+integrable slices in question, normalize $f_i$ by their integrals and
+$p$ by the geometric mean of those integrals. Matching cumulative
+probabilities defines an increasing map $T_0$ with
+$f_2(T_0(x))T_0'(x)=f_1(x)$. The substitution $z=(x+T_0(x))/2$ and
+$(1+T_0')/2\ge\sqrt{T_0'}$ give $\int p\ge\int f_1=1$ after
+normalization. Undo the scaling and integrate one coordinate at a time.
+Gaussian domination ensures continuity of the marginals, so the
+midpoint inequality suffices. As $J$ is even, $J(t)\le J(0)=1$.
+Thus a vector $Y_1$ of density $g$ has the required moment bound on $W$.
+
+Finally $M$ is primitive in $\Lambda$. The quotient identity above
+shows that $L_2=L\cap W^\perp$ is the dual of the projection of
+$\Lambda$ onto $W^\perp$, so has full rank there. It is weakly stable
+by inclusion. Take an independent inductive lift $Y_2$ for $L_2$ and
+set $Y=Y_1+Y_2$. For $0\ne v\in L$, its projection onto $W$ belongs to
+$M^*$. If nonzero it kills the character expectation of $Y_1$;
+otherwise $0\ne v\in L_2$ kills that of $Y_2$. At zero the expectation
+is one. Orthogonality and independence give \eqref{eq:mgf} on $V$.
+\end{proof}
+
+\section{Counting by polynomial degree}\label{sec:degree}
+
+\subsection{A weighted dimension bound}
+
+Let $Y$ be the lift of Lemma~\ref{lem:lift}, and put $D_0=\pi e$.
+For $v\in L$ write $R=\norm{v}^2$ and $e_v(Y)=e^{2\pi i\ip{v}{Y}}$.
+Then
+\begin{equation}\label{eq:moment}
+ \E e^{2\pi u\ip{v}{Y}}\le e^{D_0Ru^2}\qquad(u\in\R).
+\end{equation}
+This bound at both signs dominates the exponential and its derivatives
+on compact sets of complex arguments. In $L^2(Y)$ we use the inner
+product $\ip{f}{g}=\E(f\overline g)$, linear in the first entry.
+Equation~\eqref{eq:uniform} applied to differences makes the characters
+orthonormal. Let $\Pi_k$ project orthogonally onto the space $\mathcal P_k$
+of complex polynomials of total degree at most $k$ in $Y$. This space
+is closed under conjugation; in particular
+$\E(e_v P)=\E((\Pi_k e_v)P)$ for $P\in\mathcal P_k$.
+
+As in \cite[Lemma 4.3]{LRR}, we count characters by dimensions of
+polynomial spaces. Instead of imposing one Taylor cutoff, set
+\[
+ p_{v,k}=\norm{\Pi_k e_v}_2^2,\quad p_{v,-1}=0,\qquad
+ W_v(q)=\sum_{k\ge0}q^k(p_{v,k}-p_{v,k-1})\qquad(0<q<1).
+\]
+Nonnegativity gives $W_v(q)\ge q^kp_{v,k}$ for every $k$. Moreover,
+\begin{equation}\label{eq:dimension}
+ \sum_{0\ne v\in L}W_v(q)\le (1-q)^{-n}-1.
+\end{equation}
+Indeed, apply Bessel's inequality to each orthonormal basis vector of
+$\mathcal P_k\ominus\mathcal P_{k-1}$, with $\mathcal P_{-1}=0$.
+The dimension is at most the number $\binom{n+k-1}{k}$ of monomials
+of degree $k$, even if there are relations. The constant space is
+exhausted by $e_0$. Weighting by $q^k$ and summing proves the bound.
+
+\subsection{An estimate at the boundary of the disk}
+
+Write $dm=d\theta/(2\pi)$ on the unit circle $z=e^{i\theta}$. We use
+$H^2(\D)$ for analytic power series on the open unit disk with square
+summable coefficients. The squared norm is the sum of their squared
+moduli; for functions analytic past the closed disk it is also the
+boundary integral of the squared modulus by Parseval.
+
+\begin{lemma}\label{lem:angular}
+Suppose $f(z)=\sum_{j\ge0}c_jz^j$ is analytic on a neighborhood of the
+closed disk, $|f|\le1$ on the circle and $f(1)=1$. For
+$S_k=\sum_{j=0}^k c_j$ we have $f'(1)\in\R$ and
+\begin{equation}\label{eq:angular}
+ \sum_{k\ge0}|1-S_k|^2=
+ \left\|\frac{1-f}{1-z}\right\|_{H^2}^2\le f'(1).
+\end{equation}
+Equality holds if $|f|=1$ on the circle.
+\end{lemma}
+\begin{proof}
+Differentiate $|f(e^{i\theta})|^2$ at its maximum $\theta=0$ to get
+$\operatorname{Im}f'(1)=0$. The quotient has a removable singularity
+and coefficients $1-S_k$. On the circle,
+$|1-f|^2\le2(1-\operatorname{Re} f)$, with equality when $|f|=1$.
+Before integrating against $|1-z|^{-2}dm$, average the numerator on
+the right at $\theta$ and $-\theta$. The result is
+$2\sum_j\operatorname{Re}(c_j)(1-\cos j\theta)$. Now
+\[
+ \int\frac{1-\cos j\theta}{|1-e^{i\theta}|^2}\,dm
+ =\frac12\int|1+z+\cdots+z^{j-1}|^2\,dm=\frac j2\quad(j\ge1).
+\]
+The absolute integrals are summable since $\sum j|c_j|<\infty$.
+Termwise integration thus gives $\operatorname{Re} f'(1)=f'(1)$,
+without separately integrating singular sine terms.
+\end{proof}
+
+\subsection{An explicit one-frequency bound}
+
+\begin{prop}\label{prop:one}
+If $L$ is weakly stable, $0<u<1/\sqrt3$ and $b=D_0\log(u^{-2})$, then
+\begin{equation}\label{eq:explicit}
+ F_L(b)\le\frac{2400\,u^{-1/10}}{(1-u)^2}
+ \bigl((1-3u^2)^{-n}-1\bigr).
+\end{equation}
+\end{prop}
+\begin{proof}
+Fix $0\ne v\in L$ and write $D=D_0R$. Consider the entire function
+\[
+ f_v(z)=e^{-D(1-z^2)/2}\E e^{2\pi i(1-z)\ip{v}{Y}}.
+\]
+On $|z|=1$, the modulus of the expectation is at most
+$e^{D(\operatorname{Im} z)^2}$ by \eqref{eq:moment}. The prefactor
+cancels this bound since $1-\operatorname{Re}(z^2)=2(\operatorname{Im}z)^2$.
+Evenness gives $f_v(1)=1$, $f_v'(1)=D$. For its Taylor partial sums
+at one, Lemma~\ref{lem:angular} yields
+\begin{equation}\label{eq:partial}
+ \sum_{k\ge0}|1-S_k|^2\le D.
+\end{equation}
+Expand the remaining factor after extracting the character:
+\[
+ e^{-D(1-z^2)/2}e^{-2\pi iz\ip{v}{Y}}=\sum_{j\ge0}P_j(Y)z^j,
+ \qquad P_j\in\mathcal P_j.
+\]
+At $z=x+iy$ its squared $L^2(Y)$ norm is bounded by
+$\exp(D[-1+x^2+3y^2])$ by \eqref{eq:moment} with argument $2y$.
+This is at most one on $|z|=1/\sqrt3$. Parseval and integration in
+$Y$ give $\sum_j3^{-j}\norm{P_j}_2^2\le1$. Hence
+\[
+ \left\|\sum_{j=0}^kP_j\right\|_2\le
+ \left(\sum_{j=0}^k3^j\right)^{1/2}\le\sqrt{3/2}\,3^{k/2}.
+\]
+As $S_k=\E(e_v\sum_{j\le k}P_j)$, we may project $e_v$ against the
+conjugate polynomial. Cauchy--Schwarz and $q=3u^2$ now give
+\begin{equation}\label{eq:partialweight}
+ |S_k|\le\sqrt{3/2}\,3^{k/2}\sqrt{p_{v,k}}
+ \le \sqrt{3W_v(q)/2}\,u^{-k}.
+\end{equation}
+Choose $m=\lceil D+1/20\rceil$. By \eqref{eq:partial},
+$D\ge m-2\sum_{k<m}|S_k|$. Summing \eqref{eq:partialweight} backwards,
+\[
+ \frac1{40}\le\sum_{k<m}|S_k|
+ \le\sqrt{3W_v(q)/2}\,\frac{u^{-(m-1)}}{1-u}.
+\]
+Thus $W_v(q)\ge(1-u)^2u^{2(m-1)}/2400$. Since $m-1<D+1/20$ and
+$0<u<1$, this is at least $(1-u)^2u^{1/10}e^{-bR}/2400$.
+Sum over nonzero $v$ and apply \eqref{eq:dimension}.
+\end{proof}
+
+\section{A determinant moment at a fixed exponent}\label{sec:fixed}
+
+\subsection{From shape variations to projections}
+
+Let $n\ge2$. Suppose $L$ is stable and is a local maximum of
+$\Theta_L(a)$ in the \emph{ambient} space of determinant-one lattices,
+at a fixed $a>0$. Write $R=\norm{x}^2$, $U=x/\sqrt R$ for $x\ne0$,
+and introduce the size-biased probability law
+\[
+ Y_0=\sum_{0\ne x\in L}Re^{-aR},\qquad
+ \nu(x)=Re^{-aR}/Y_0\qquad(0\ne x\in L).
+\]
+For traceless symmetric $H$ deform to $e^{tH/2}L$. The squared lengths
+are $x\trans e^{tH}x$, with first two derivatives $x\trans Hx$ and
+$x\trans H^2x$ at zero. The first variation vanishes, so
+$\E_\nu UU\trans$ is orthogonal to all traceless symmetric matrices.
+Its trace is one. The nonpositive second variation then gives
+\begin{align}
+ \E_\nu UU\trans&=I/n,\label{eq:isotropic}\\
+ a\E_\nu[R(U\trans HU)^2]&\le \E_\nu U\trans H^2U=\tr(H^2)/n.
+ \label{eq:hessian}
+\end{align}
+Sum \eqref{eq:hessian} over a trace-orthonormal basis of the traceless
+symmetric matrices. The squared norm of $UU\trans-I/n$ is $(n-1)/n$
+and the dimension is $(n-1)(n+2)/2$. As $n\ge2$, this yields
+\begin{equation}\label{eq:classical}
+ a\E_\nu R\le (n+2)/2.
+\end{equation}
+We have $R\ge1$, with strict inequality on a set of positive probability
+by taking multiples. Thus \eqref{eq:classical} already excludes such a
+maximum for $a\ge(n+2)/2$, the classical extreme-width argument of RSD.
+
+We use more than the trace. For an orthogonal projector $P$ of rank $d$,
+put $p=d/n$ and $H=P-pI$. Then $\E_\nu\norm{PU}^2=p$ and
+$\tr(H^2)/n=p(1-p)$. Removing the factor $R\ge1$ in
+\eqref{eq:hessian} gives
+\begin{equation}\label{eq:projector}
+ \E_\nu\norm{PU}^4\le p^2+\frac{p(1-p)}{a}.
+\end{equation}
+
+\subsection{Volume weighting and transfer between exponents}
+
+Take $n$ independent samples $x_i$ of law $\nu$, with lengths and
+directions denoted by $R_i,U_i$. Let $V_0=\det[U_1,\ldots,U_n]^2$.
+Successive orthogonal projections give
+\begin{equation}\label{eq:volumes}
+ \E V_0=\frac{n!}{n^n},\qquad
+ \frac{\E V_0^2}{\E V_0}\le
+ \prod_{d=1}^n\left(\frac dn+\frac{1-d/n}{a}\right).
+\end{equation}
+Indeed, after an independent prefix of length $n-d$, the squared Gram
+volume is multiplied by $\norm{PU}^2$ for the complementary projection.
+Conditionally its mean is $p$ and its second moment is at most
+$p(p+(1-p)/a)$ by \eqref{eq:projector}. A dependent prefix contributes
+zero thereafter to both recurrences. Multiplication proves
+\eqref{eq:volumes}.
+
+Tilt the joint law by $V_0/\E V_0$. Each \emph{full vector} $x_i$
+retains marginal $\nu$: conditional on $x_1$ the first squared volume is
+one and the remaining first-moment recurrence is constant; now use
+permutation symmetry. On the tilted support, $V_0>0$ and
+$V_0\prod_i R_i\ge1$ by the squared covolume of the generated sublattice.
+Thus for $D=\E_\nu\log R$, Jensen's inequality under the tilt gives
+\[
+ nD\ge\E_{\rm tilt}[-\log V_0]\ge
+ -\log\!\left(\frac{\E V_0^2}{\E V_0}\right).
+\]
+Here $-\log V_0$ is bounded by $\sum_i\log R_i$ on that support, so is
+integrable. Define
+\[
+ D_n(a)=-\frac1n\sum_{d=1}^n\log\!\left(\frac dn+\frac{1-d/n}{a}\right).
+\]
+For $a>1$, the decreasing function $-\log(x+(1-x)/a)$ has integral
+$1-\log(a)/(a-1)$ on $[0,1]$. Its right sum differs by at most
+$\log(a)/n$ from that integral. We conclude
+\begin{align}
+ D\ge D_n(a)&\ge1-\frac{\log a}{a-1}-\frac{\log a}{n},\label{eq:riemann}\\
+ \E_\nu R&\ge e^D\ge e^{D_n(a)}.\label{eq:radius}
+\end{align}
+The sum $D_n(a)$ itself is increasing in $a$ and lies in $[0,1]$ for
+$a\ge1$. We use this monotonicity \emph{before} estimating the errors
+in \eqref{eq:riemann}.
+
+Suppose additionally that $\Theta_L(a)\ge\thz(a)^n$. For $0<b<a$,
+\[
+ F_L(b)=Y_0\E_\nu\frac{e^{(a-b)R}}R,\qquad
+ Y_0\ge F_L(a)\ge2ne^{-a}.
+\]
+Taking logarithms and applying Jensen twice gives
+\begin{equation}\label{eq:transfer}
+ \log F_L(b)\ge \log(2n)-a+(a-b)e^D-D.
+\end{equation}
+For $a-b\ge1$ and $D\ge0$ the derivatives of the right side in $D,a$
+are $(a-b)e^D-1$ and $e^D-1$, both nonnegative. Thus, if $a\ge a_0$
+and $a_0-b\ge1$, we may lower $D$ to $D_n(a_0)$ and $a$ to $a_0$.
+
+\subsection{Explicit exclusion of a maximizing value}
+
+\begin{prop}\label{prop:exclude}
+For $n\ge2$ and $a\ge\min\{(n+2)/2,13\log n\}$ no stable ambient
+determinant-one local maximum has value at least $\thz(a)^n$.
+\end{prop}
+\begin{proof}
+By \eqref{eq:classical} it remains to consider $a\ge a_0=13\log n$.
+For $2\le n\le110$, concavity and the two endpoints give
+$a_0\ge(n+2)/2$. For $110\le n\le320$ both error terms in
+\eqref{eq:riemann} at $a_0$ decrease: $\log x/(x-1)$ decreases for
+$x>1$, and the derivative of $\log(13\log n)/n$ has the sign of
+$1/\log n-\log(13\log n)$. At $110$ we have $a_0>61$ and
+$\log a_0<4.2$, so the errors sum to less than
+$4.2/60+4.2/110<0.12$. Equations \eqref{eq:classical} and
+\eqref{eq:radius} would give
+\[
+ 2.4<e^{0.88}<\E_\nu R\le\frac{n+2}{26\log n}
+ \le\frac{322}{26\cdot5.7}<2.4,
+\]
+since $(n+2)/\log n$ increases on this interval.
+
+Now take $n\ge320$. Put $t=\log n$, $u=\sqrt{6/n}$ and
+$b=\pi e(t-\log6)$. Then $u<1/7$ and $a_0-b>4.46t>1$.
+Proposition~\ref{prop:one} gives
+\begin{equation}\label{eq:mass-upper}
+ \begin{aligned}
+ \log F_L(b)&\le\log2400+\tfrac1{20}(t-\log6)-2\log(1-u)-n\log(1-18/n)\\
+ &<28+0.05t,
+ \end{aligned}
+\end{equation}
+using $\log(2400(7/6)^2)<8.2$ and
+$-n\log(1-18/n)\le18/(1-18/320)$.
+Set $h_1=e^{D_n(a_0)}$ and
+$\delta=\log(13t)((13t-1)^{-1}+n^{-1})$. By \eqref{eq:riemann},
+$h_1\ge e(1-\delta)$. Both $t/(13t-1)$ and $te^{-t}$ decrease here,
+and their sum is below $0.1$ at $n=320$. Since $\log(13t)/t$ decreases
+for $t\ge5.7$ and $\log(13\cdot5.7)<4.4$, we have
+\begin{equation}\label{eq:delta}
+ \delta t<0.1\log(13t),\qquad \delta<0.08,\qquad
+ D_n(a_0)>0.92,\qquad h_1>2.5.
+\end{equation}
+In \eqref{eq:transfer} use $b<8.54(t-\log6)$ and $D_n(a_0)\le1$.
+Dropping $\log2$ gives
+\begin{equation}\label{eq:mass-lower}
+ \begin{aligned}
+ \log F_L(b)&\ge -1+(4.46h_1-12)t+8.54h_1\log6\\
+ &>37+0.1t-1.22\log(13t).
+ \end{aligned}
+\end{equation}
+Indeed $8.54\cdot2.5\cdot1.79-1>37$, $\log6>1.79$, and
+$12.1<4.46e<12.2$, so \eqref{eq:delta} controls the loss in the
+coefficient of $t$. Subtracting \eqref{eq:mass-upper} from the last
+bound leaves more than $9+0.05t-1.22\log(13t)$. Its minimum is at
+$t=24.4$, where it exceeds $10.22-1.22\cdot6>0$. This contradiction
+holds on the entire unbounded range.
+\end{proof}
+
+\subsection{Attainment, splitting and equality}\label{sec:induction}
+
+We detail the boundary induction of \cite{RS}, including the extension
+to weak stability. Stable lattices are compact modulo changes of basis
+and isometry in the following sense. Each admits a basis bounded in
+length solely in terms of $n$. Indeed a primitive prefix of length $k$
+has covolume at least one; its orthogonal quotient therefore has
+covolume at most one. In dimension $d=n-k>0$, a cube of side two has
+volume larger than this covolume. Translating its pieces into a
+fundamental cell forces two points to coincide modulo the quotient,
+giving a nonzero vector of length at most $2\sqrt d$. Choose a shortest
+one, necessarily primitive. Lift it and reduce the coefficients along
+the previous basis to $[-1/2,1/2]$. The new length is at most
+$2\sqrt d$ plus half the sum of the previous lengths. The extended
+prefix remains primitive since its image generates a primitive line in
+the quotient. Starting with the empty prefix proves the claim.
+
+Any sequence of such basis matrices has a convergent subsequence, with
+limit of absolute determinant one. All sublattice constraints are closed
+by testing fixed independent integer columns. The mass is continuous
+there by a uniform positive lower bound on the least singular value.
+Thus a maximum exists. At a strictly stable lattice the exterior power
+discreteness in Section~\ref{sec:algebra} gives uniform slack above one
+at each rank $1,\ldots,n-1$. A deformation of least singular value
+$\sigma$ changes $k$-volumes by factors at least $\sigma^k$, so small
+determinant-one deformations preserve stability. A maximum there is
+ambient.
+
+For a primitive $M\subset L$ with $0<\rank M<n$, let $Q$ be its
+orthogonal quotient. In the fiber over $z\in Q$ the in-span components
+form a coset $M+y_z$ with $y_z\in\spn M$. Factoring off
+$e^{-a\norm{z}^2}$ and using the periodization inequality gives
+\begin{equation}\label{eq:split}
+ \Theta_L(a)\le\Theta_M(a)\Theta_Q(a).
+\end{equation}
+All fiber weights are positive. Equality holds precisely when every
+$y_z\in M$, equivalently $L=M\perp Q$. If $L$ is weakly stable and
+$\det M=1$, then $M$ is stable and $Q$ weakly stable: lift a basis of
+any nonzero sublattice of $Q$ and adjoin a basis of $M$. Covolumes
+multiply, so the projected covolume is at least one. If $L$ is stable,
+$Q$ is stable too.
+
+\begin{proof}[Proof of the explicit part of Theorem~\ref{thm:main}]
+First fix $a\ge\min\{(n+2)/2,13\log n\}$ and maximize over stable
+lattices. The integer lattice is stable by Cauchy--Binet on integer
+columns. Hence the maximum is at least its value. By
+Proposition~\ref{prop:exclude} the maximizing lattice cannot be strictly
+stable. It has a determinant-one sublattice of rank between $1$ and
+$n-1$. Both factors of \eqref{eq:split} are stable and the cutoff is
+nondecreasing in rank. Induct from rank one at the same exponent;
+equality forces both factors to be integer lattices up to isometry and
+the sum to be orthogonal. This treats every maximizer.
+
+For stable $L$, periodization gives
+$\Theta_L(a)=(\pi/a)^{n/2}\Theta_{L^*}(a^\vee)$, with the same factor
+for $\Z^n$. Dual stability transfers comparison and equality to the
+reciprocal range. Finally, if $L$ is only weakly stable, take the
+attained minimum
+\[
+ r=\min_{0\ne M\subseteq L}(\det M)^{1/\rank M}\ge1.
+\]
+Then $L/r$ is weakly stable and has a determinant-one sublattice, which
+is primitive. If it has full rank, $L/r$ is stable. Otherwise apply
+\eqref{eq:split} and induction for the weak quotient at the original
+exponent. Shrinking strictly increases mass if $r>1$; if $r=1$ the
+same splitting criterion gives the claimed equality characterization.
+This last argument works in any range valid at the given exponent in
+every smaller rank. In particular, it never requires dual stability
+of a merely weakly stable lattice.
+\end{proof}
+
+\section{Simultaneous interpolation at eight frequencies}\label{sec:many}
+
+For a fixed nonzero $v$, the eight characters $e_{jv}$ cannot all
+have tiny low-degree projections. The reason is that each such
+projection would force many nearly vanishing derivatives of one bounded
+analytic function. Removing a small interpolating polynomial makes
+these zeros exact; their cost in the boundary derivative then exceeds
+the available bound. We prove, for each fixed $K>7.191$, that
+\begin{equation}\label{eq:many}
+ F_L(K\log(1/q)+C_K)\le8\big((1-q)^{-n}-1\big)\qquad(0<q<1).
+\end{equation}
+
+\subsection{The interpolation map and its energy}
+
+For $1\le j\le8$ put
+\[
+ s_j=\frac1{3^j-1},\qquad z_j=\frac{s_j-1}{s_j+1}=\frac2{3^j}-1,
+ \qquad S=\sum_{j=1}^8s_j.
+\]
+Let $p\in H^2(\D)$ have least squared norm subject to
+$(1-z_j)p(z_j)=j$. The representers of these linear functionals are
+$k_j(z)=(1-z_j)/(1-z_jz)$, by the geometric series. They are independent
+since ordinary polynomial interpolation prescribes arbitrary data. Their
+Gram matrix and the required norm, with $c=(1,\ldots,8)\trans$, are
+\[
+ G_{ij}=\frac{(1-z_i)(1-z_j)}{1-z_i z_j}=\frac2{s_i+s_j},
+ \qquad E=\norm p_{H^2}^2=c\trans G^{-1}c.
+\]
+Indeed $p=\sum_j(G^{-1}c)_jk_j$ solves the constraints, and the
+difference from any other solution is orthogonal to this span. Thus
+$p$ is real on the real axis, rational and analytic past the circle.
+
+We claim
+\begin{equation}\label{eq:energy}
+ E\le\frac{\log2}{(\log3)^2}.
+\end{equation}
+The same $G$ is the Gram matrix of $\sqrt2e^{-s_jx}$ in $L^2(0,\infty)$.
+Their inner products with $f(x)=(1-e^{-x})/(\sqrt2\,x\log3)$ equal $j$,
+since
+\[
+ \int_0^\infty e^{-sx}\frac{1-e^{-x}}x\,dx
+ =\int_0^1\frac{dt}{s+t}=\log(1+1/s)\quad(s>0).
+\]
+The projection of $f$ onto this span has squared norm $E$. Integration
+by parts yields $\int_0^\infty(1-e^{-x})^2x^{-2}\,dx
+=2\int_0^\infty(e^{-x}-e^{-2x})x^{-1}\,dx=2\log2$, proving the claim.
+
+Set $g(z)=(1-z)p(z)$, so $g(1)=0$ and $g(z_j)=j$. On the circle
+$w=(\operatorname{Im}g)^2$ is even and real analytic. Its constant
+Fourier coefficient plus twice its positive modes defines an analytic
+function $A_g$ extending past the circle, real on the real axis, with
+boundary real part $w$. The real part is nonnegative in the disk and
+\begin{equation}\label{eq:energy-derivative}
+ A_g(1)=0,\qquad -A_g'(1)=E.
+\end{equation}
+For the derivative, sum the geometric series in the radial Fourier
+expansion to get $A_g(r)=\int (1-r^2)w(z)/|z-r|^2\,dm$ for $0<r<1$.
+Divide by $1-r$ and take $r\uparrow1$. Since $w=O(|1-z|^2)$ and
+$|z-r|^2=(1-r)^2+r|1-z|^2$, dominated convergence gives
+\[
+ -A_g'(1)=2\int\frac{(\operatorname{Im}g)^2}{|1-z|^2}\,dm
+ =\int|p|^2\,dm.
+\]
+Indeed $2(\operatorname{Im}g)^2=|g|^2-\operatorname{Re}(g^2)$ and
+$g^2/|1-z|^2=-zp^2$ on the circle has zero average.
+
+\subsection{From approximate vanishing to exact zeros}
+
+Fix $0\ne v\in L$, $R=\norm v^2\ge1$, and put
+\[
+ f_v(z)=e^{-D_0R A_g(z)}\E e^{2\pi i g(z)\ip{v}{Y}}.
+\]
+It is analytic near the closed disk by \eqref{eq:moment}. The same
+bound and the boundary real part of $A_g$ imply $|f_v|\le1$ on the
+circle. As $Y$ is even, \eqref{eq:energy-derivative} gives $f_v(1)=1$
+and $f_v'(1)=D_0RE$. Therefore
+\begin{equation}\label{eq:budget}
+ \left\|\frac{1-f_v}{1-z}\right\|_{H^2}\le\sqrt{D_0RE}.
+\end{equation}
+For an integer $m\ge1$ define
+\[
+ \epsilon_v=\max_{1\le j\le8}\norm{\Pi_{m-1}e_{jv}}_2,\qquad
+ h_j(z)=e^{-D_0R A_g(z)}\E\!\left[(\Pi_{m-1}e_{jv})
+ e^{2\pi i(g(z)-j)\ip{v}{Y}}\right].
+\]
+At $z_j$, $h_j$ has the same derivatives of orders $0,\ldots,m-1$
+as $f_v$. In fact the coefficient of $(z-z_j)^\ell$ in the final
+exponential is a polynomial in $Y$ of degree at most $\ell$, because
+$g(z_j)=j$. For $\ell<m$ its conjugate is in $\mathcal P_{m-1}$,
+so projection in this bilinear expectation preserves the coefficient.
+Multiplication by the common analytic prefactor preserves the matching.
+
+We give explicit, deliberately loose, constants to control interpolation
+for growing $m$. Let $d=1/6561$. The nodes are separated by at least
+$4d$ and have distance at least $2d$ from the unit circle. Take the
+positively oriented circles $\Gamma_j:|\zeta-z_j|=d$. On them the
+power series Cauchy--Schwarz bound gives
+$|g|^2\le4E/(1-|\zeta|^2)\le4/d$. By \eqref{eq:moment} and
+Cauchy--Schwarz,
+\[
+ |h_j|\le\epsilon_v\exp\!\big(D_0R[-\operatorname{Re} A_g+
+ 2(\operatorname{Im}g)^2]\big)\le\epsilon_v e^{449000R},
+\]
+since $8\cdot8.54/d<449000$. With $B_0(z)=\prod_j(z-z_j)^m$ define
+\[
+ P(z)=\sum_{j=1}^8\frac1{2\pi i}\oint_{\Gamma_j}
+ h_j(\zeta)\frac{B_0(\zeta)-B_0(z)}{(\zeta-z)B_0(\zeta)}\,d\zeta.
+\]
+The difference quotient makes $P$ a polynomial of degree $<8m$. Inside
+$\Gamma_i$ the first Cauchy term is $h_i(z)$ and the other term is
+$B_0(z)$ times an analytic function, giving all the prescribed
+derivatives. We claim the closed-disk bound
+\begin{equation}\label{eq:hermite}
+ \norm P_\infty:=\max_{|z|\le1}|P(z)|\le e^{80m+449000R}\epsilon_v.
+\end{equation}
+First take $|z|=1$ so that $|\zeta-z|\ge d$. Also
+$|B_0(\zeta)|\ge d^{8m}$ and each product in the numerator has
+modulus at most $2^{8m}$. Including contour lengths, the extra factor
+is at most $16(2/d)^{8m}\le e^{80m}$. The maximum principle gives
+\eqref{eq:hermite} throughout the disk.
+
+Form the finite Blaschke product
+\[
+ B(z)=\prod_{j=1}^8\left(\frac{z-z_j}{1-z_jz}\right)^m.
+\]
+Then $|B|=1$ on the unit circle, $B(1)=1$, and logarithmic
+differentiation gives $B'(1)=m\sum_j(1+z_j)/(1-z_j)=mS$.
+All singularities of $H=(f_v-P)/B$ in the disk are removable by the
+matched derivatives, and $H$ is analytic past the circle. Write
+\[
+ \frac{1-f_v}{1-z}=(1-P(1))\frac{1-B}{1-z}
+       +\frac{P(1)-P}{1-z}+B\frac{H(1)-H}{1-z}.
+\]
+The first and last terms are orthogonal in $H^2$: on the circle,
+$\overline{(1-B)/(1-z)}\,B=z(1-B)/(1-z)$ has only strictly positive
+modes, and multiplying by the analytic quotient preserves zero average.
+The squared norm of $(1-B)/(1-z)$ is $mS$ by the equality case of
+\eqref{eq:angular}. For $P=\sum_{j<8m}c_jz^j$ the coefficients of the
+middle quotient are $\sum_{j>k}c_j$. Each has squared modulus at most
+$8m\sum_j|c_j|^2$ and there are at most $8m$ of them. Thus its norm
+is at most $8m\norm P_{H^2}\le8m\norm P_\infty$. By the reverse triangle
+inequality and \eqref{eq:budget},
+\begin{equation}\label{eq:gap}
+ \sqrt{D_0RE}\ge(1-|P(1)|)\sqrt{mS}-8m\norm P_\infty.
+\end{equation}
+
+\subsection{The degree cost and the fixed coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mass}]
+Put $K_0=D_0E/S$, fix any $K>K_0$ and choose $m=\lfloor KR\rfloor+1$.
+Since $m>KR$, \eqref{eq:gap} implies
+\[
+ 0<1-\sqrt{K_0/K}\le1-\sqrt{D_0RE/(mS)}
+ \le(1+8\sqrt{m/S})\norm P_\infty.
+\]
+Using \eqref{eq:hermite}, $m\le(K+1)R$ and $R\ge1$, and squaring the
+resulting lower bound for $\epsilon_v$, we obtain a finite $C_K>0$
+independent of $v,n$ such that
+\begin{equation}\label{eq:projectioncost}
+ \max_{1\le j\le8}p_{jv,m-1}=\epsilon_v^2\ge e^{-C_KR}.
+\end{equation}
+Indeed the logarithm of the polynomial factor in $m$ is $O_K(R)$.
+As $m-1\le KR$, it follows that
+\[
+ \sum_{j=1}^8W_{jv}(q)\ge q^{m-1}e^{-C_KR}
+ \ge e^{-(K\log(1/q)+C_K)R}.
+\]
+The maximizing $j$ can depend on $v$. For each fixed $j$ the map
+$v\mapsto jv$ is injective on $L\setminus\{0\}$. Summing and applying
+\eqref{eq:dimension} separately for each $j$ proves \eqref{eq:many};
+the eight images need not be disjoint. By \eqref{eq:energy},
+\begin{equation}\label{eq:coefficient}
+ K_0\le\pi e\frac{\log2}{(\log3)^2 S}<0.842\pi e<7.191.
+\end{equation}
+
+Fix henceforth $K=7.192$. Then $1-\sqrt{K_0/K}>1/15000$
+by \eqref{eq:coefficient} and $1-\sqrt{1-x}\ge x/2$. Since $m\le9R$
+and $S>1/2$, $1+8\sqrt{m/S}\le36\sqrt R$. Therefore
+$\epsilon_v\ge e^{-80m-449000R}/(540000\sqrt R)$. Using
+$\log540000<14$ and $\log R\le R$ shows that $C_K=10^6$ suffices
+in \eqref{eq:projectioncost}. At $q=1/(32n)$, we have
+$-n\log(1-q)\le nq/(1-q)\le1/31$. Hence at $b=K\log(32n)+10^6$,
+\[
+ F_L(b)\le8(e^{1/31}-1)<1/2.
+\]
+For example $\log n\ge125004000$ suffices for $b\le7.2\log n$.
+Monotonicity proves the eventual assertion; this witness is not an
+estimate of the actual transition rank.
+\end{proof}
+
+\begin{proof}[Eventual comparison in Theorem~\ref{thm:main}]
+Keep $K=7.192$ fixed. Set $b=K\log(32n)+10^6$ and take $C=10.8$,
+$a_0=C\log n$. The strict slack is
+\[
+ 1-C+e(C-K)=-9.8+3.608e>0.007.
+\]
+Eventually $a_0-b\ge1$ and $D_n(a_0)=1-o(1)$ by \eqref{eq:riemann}.
+At any stable ambient local maximum of value at least $\thz(a)^n$,
+with $a\ge a_0$, \eqref{eq:transfer} and its monotonicity give
+\[
+ \log F_L(b)\ge\log(2n)-a_0+(a_0-b)e^{D_n(a_0)}-D_n(a_0)
+ =\big(1-C+e(C-K)+o(1)\big)\log n.
+\]
+This tends to positive infinity, contradicting $F_L(b)\le1/2$.
+There is no limit in $K$ and no assumption of uniformity of $C_K$.
+
+Choose an integer $N\ge3$ beyond which this interior exclusion holds
+in every rank $j\ge N$. Now take the ambient rank $n\ge N$ large
+enough that $C\log n\ge\max_{2\le j<N}(j+2)/2$. At one fixed
+$a\ge C\log n$, ranks $j<N$ use the classical exclusion or the
+rank-one base, and $N\le j\le n$ use $a\ge C\log j$. Thus the
+boundary induction of Section~\ref{sec:induction} applies in every
+required rank, including equality. Use stable duality, then the weak
+extension, as there. Together with the classical tails this proves the
+assertion with the stated minimum.
+\end{proof}
+
+\paragraph{What the transfer alone gives.}
+More generally, a uniform upper bound $F_L(B\log n)\le n^{o(1)}$
+with fixed $B>1$ suffices for eventual exact comparison at
+$C\log n$ whenever $C>(eB-1)/(e-1)$. Indeed the preceding argument
+with $b=B\log n$ has positive leading coefficient $1-C+e(C-B)$,
+and the same finite-rank induction applies. For comparison only, the
+spectral estimate of \cite[Corollary 4.4]{LRR} would allow $B=2\pi e$:
+its upper bound on the mass stays bounded even without the additive
+allowance needed there for $3/2$. This would give the sufficient
+condition $C>(2\pi e^2-1)/(e-1)=26.4373\ldots$ by this transfer.
+The smaller coefficient in Theorem~\ref{thm:main} uses the simultaneous
+interpolation estimate proved here instead.
+
+\section{A joint maximum in shape and width}\label{sec:joint}
+
+\subsection{A necessary Hessian inequality}
+
+We prove the all-width assertion of Theorem~\ref{thm:main}, first
+\emph{only on the stable locus}. Suppose it fails in some rank at most
+$26$, counting nonisometric equality as failure, and take the least such
+rank $n$. Rank one and the classical tails give $n\ge5$. Define
+\[
+ G(L,a)=\log\Theta_L(a)-n\log\thz(a).
+\]
+If a positive value occurs, its supremum is attained: outside a compact
+interval of exponents the classical tails give $G\le0$, and inside it
+we have compactness and continuity as in Section~\ref{sec:induction}.
+If no positive value occurs, a nonisometric equality is itself a global
+maximum. Either way choose a joint maximizing pair with $G\ge0$ and
+$L\not\cong\Z^n$. A determinant-one splitting would give $G\le0$ by
+\eqref{eq:split} and minimality, with equality only for an orthogonal
+integer sum. Thus $L$ is strictly stable. The dual pair $(L^*,a^\vee)$
+is another such maximum since $G(L^*,a^\vee)=G(L,a)$, and is interior
+by the same argument. Only now choose the representative with $a\ge\pi$.
+Both maxima are over \emph{all} positive exponents, even at $a=\pi$.
+
+For a one-dimensional integer Gaussian of exponent $b>0$, set
+\[
+ t(b)=\frac{\sum_{j\in\Z}j^2e^{-bj^2}}{\thz(b)},\qquad
+ m(b)=\frac{\sum_{j\in\Z}j^4e^{-bj^2}}{\sum_{j\in\Z}j^2e^{-bj^2}},
+ \qquad v(b)=t(b)(m(b)-t(b)).
+\]
+These are the mean of the squared length, its size-biased mean, and its
+variance, respectively. Let $X$ have probability
+$e^{-a\norm{x}^2}/\Theta_L(a)$ at $x\in L$, now including zero. For a
+positive definite symmetric matrix $B$ consider
+\[
+ \log\sum_{x\in L}e^{-x\trans Bx}-n\log\thz\big((\det B)^{1/n}\big).
+\]
+This has a local maximum at $aI$: if $c=(\det B)^{1/n}$, the shape
+deformation $(B/c)^{1/2}$ has determinant one and preserves stability
+near $aI$, while the new exponent is $c$.
+
+For $B=aI+uH$ in an arbitrary symmetric direction, differentiating
+$\log c=\tr\log(B)/n$ gives at zero
+\[
+ c'=\tr H/n,\qquad
+ c''=-\frac{\tr(H^2)-(\tr H)^2/n}{an}.
+\]
+The first two derivatives of $\log\thz$ at $a$ are $-t(a)$ and $v(a)$.
+For the lattice term they are $-\E X\trans HX$ and $\Var(X\trans HX)$.
+Stationarity and the second derivative test therefore give
+\begin{align}
+ \E XX\trans&=t(a)I,\label{eq:jointfirst}\\
+ \Var(X\trans HX)&\le\frac{t(a)}a\left(\tr(H^2)-\frac{(\tr H)^2}n\right)
+             +\frac{v(a)}n(\tr H)^2.\label{eq:jointsecond}
+\end{align}
+In particular $H=I$ gives $\Var(\norm X^2)\le nv(a)$. Since the origin
+vanishes under size bias, the law of Section~\ref{sec:fixed} satisfies
+\begin{equation}\label{eq:radial}
+ \E_\nu R=\frac{\E\norm X^4}{\E\norm X^2}
+ \le\frac{nv(a)+n^2t(a)^2}{nt(a)}=m(a)+(n-1)t(a).
+\end{equation}
+
+\subsection{Using integrality only across the dual pairing}
+
+Let $X^*$ be the Gaussian at the dual maximum and abbreviate
+$t^*=t(a^\vee)$, $m^*=m(a^\vee)$. For $0\ne y\in L$ the integer
+$\ip{X^*}{y}$ has fourth moment at least its second moment, which is
+$t^*\norm y^2$ by \eqref{eq:jointfirst}. At the dual maximum take
+$H=yy\trans$ in \eqref{eq:jointsecond}. Here
+$\tr(H^2)=(\tr H)^2=\norm y^4$. Adding back the squared mean gives
+\[
+ \E\ip{X^*}{y}^4\le t^*\left[\left(1-\frac1n\right)
+ \left(t^*+\frac1{a^\vee}\right)+\frac{m^*}n\right]\norm y^4.
+\]
+Dividing the two bounds by $t^*\norm y^2>0$ proves
+\begin{equation}\label{eq:minlength}
+ \lambda_1(L)^2\ge\frac{n}{(n-1)(t^*+1/a^\vee)+m^*}.
+\end{equation}
+On the other hand $G(L,a)\ge0$ gives
+$\Pr(X\ne0)=1-1/\Theta_L(a)\ge1-\thz(a)^{-n}$. Since
+$nt(a)=\E\norm X^2\ge\lambda_1(L)^2\Pr(X\ne0)$, the joint maximum
+must satisfy
+\begin{equation}\label{eq:obstruction}
+ \boxed{\quad t(a)\big[(n-1)(t(a^\vee)+1/a^\vee)+m(a^\vee)\big]
+ \ge1-\thz(a)^{-n}.\quad}
+\end{equation}
+No pairing of two arbitrary primal vectors was assumed integral.
+
+\subsection{Excluding the maximum through rank 26}
+
+Both $t$ and $m$ decrease with the exponent. Differentiation gives
+the negative variance of $j^2$ under, respectively, the original and
+the size-biased law. For $q=e^{-b}\le0.14$ define
+\begin{equation}\label{eq:majorants}
+ T(q)=\frac{2}{1+2q}\left(q+\frac{4q^4}{1-\tfrac94q^5}\right),
+ \qquad M(q)=1+\frac{12q^3}{1-6q^5}.
+\end{equation}
+Then $t(b)\le T(q)$ and $m(b)\le M(q)$. For the first bound the
+successive ratios of $j^2q^{j^2}$ for $j\ge2$ are at most
+$(9/4)q^5$, and $\thz(b)\ge1+2q$. For the excess $m(b)-1$, cancel
+the two signs and use the denominator bound $q$. The numerator starts
+with $12q^4$ and its successive ratios are
+$((j+1)(j+2)/(j(j-1)))q^{2j+1}\le6q^5$ for $j\ge2$. Both majorants
+increase in $q$; for $T$ expand the geometric series and note that
+$q^k/(1+2q)$ increases for $k\ge1$.
+
+\paragraph{Exponents $a\ge5$.}
+Equation~\eqref{eq:majorants} gives $t(5)<0.0134$ and $m(5)<1.00001$.
+Use $D_n(a)\ge D_n(5)$ before applying \eqref{eq:riemann}. For
+$(r,s)=(3,5)$ or $(6,26)$ and $r\le n\le s$, we obtain
+\[
+ \E_\nu R\ge e^{D_n(5)}>
+ \exp\!\left(1-\frac{1.61}{4}-\frac{1.61}{r}\right)
+ >1.00001+(s-1)\,0.0134.
+\]
+The two scalar comparisons are certified in Section~\ref{sec:cert}.
+This contradicts \eqref{eq:radial} in both groups.
+
+\paragraph{Exponents $\pi\le a\le5$.}
+Use the $372$ intervals $[a_0,a_1]=[k/200,(k+1)/200]$ for
+$628\le k\le999$. Put $b_0=9.869/a_1$. On each interval
+$a^\vee\ge b_0$ because $\pi^2>9.869$, and the nomes for $a_0,b_0$
+are below $0.14$. To contradict \eqref{eq:obstruction}, it suffices that
+\begin{equation}\label{eq:cells}
+ T(e^{-a_0})\left[(n-1)\left(T(e^{-b_0})+\frac1{b_0}\right)
+                  +M(e^{-b_0})\right]
+ <1-(1+2e^{-a_1})^{-n}.
+\end{equation}
+Indeed the left side bounds the required left side from above and
+the first shell at $a_1$ bounds the right side from below. The right
+minus the left in \eqref{eq:cells} is concave in real $n$, since the
+left is affine and the second derivative of $1-c^{-n}$ for $c>1$ is
+negative. The rational check in Section~\ref{sec:cert} gives a margin
+greater than $0.0029174$ at both endpoints $n=2,26$ on every interval.
+This excludes the remaining exponents. There is therefore no offending
+stable rank through $26$. Applying the weak extension of
+Section~\ref{sec:induction} at every exponent completes the proof of
+Theorem~\ref{thm:main}.
+
+\paragraph{Why the test stops.}
+Differentiating $\thz(a)=(\pi/a)^{1/2}\thz(\pi^2/a)$ at $a=\pi$
+gives $t(\pi)=1/(4\pi)$. At $n=27$, $a=\pi$, use $m(\pi)\ge1$ and
+$\thz(\pi)\le1+2q/(1-q^3)$ for $q=e^{-\pi}$ (successive square gaps
+are at least three). The right side minus the left in
+\eqref{eq:obstruction} is at most
+\[
+ 1-\left(1+\frac{2q}{1-q^3}\right)^{-27}
+ -\frac{26\cdot5/(4\pi)+1}{4\pi}<-0.009.
+\]
+Thus the necessary condition is compatible with a maximum there. This
+is a limitation of the test, not a counterexample in rank $27$.
+
+\section{Determinant-normalized consequences}\label{sec:geometry}
+
+\begin{cor}[Smoothing]\label{cor:smoothing}
+For any rank-$n$ lattice $J$, $n\ge2$,
+\begin{equation}\label{eq:smoothing}
+ \eta_\varepsilon(J)\le h(J)\eta_\varepsilon(\Z^n)
+ \qquad(0<\varepsilon\le2n^{-12}).
+\end{equation}
+For all sufficiently large $n$ this holds for $0<\varepsilon\le2n^{-9.8}$,
+and through rank $26$ it holds for every $\varepsilon>0$. Equality in
+each range holds exactly for scaled isometric copies of $\Z^n$.
+\end{cor}
+\begin{proof}
+Put $h=h(J)$. A rank-$k$ sublattice determinant scales by $h^k$, so
+$hJ^*$ is weakly stable. With $a_Z=\pi\eta_\varepsilon(\Z^n)^2$, the
+first shell gives $\varepsilon=F_{\Z^n}(a_Z)\ge2ne^{-a_Z}$, whence
+$a_Z\ge\log(2n/\varepsilon)$. The stated small-error ranges imply
+$a_Z\ge13\log n$ and $a_Z\ge10.8\log n$, respectively; no restriction
+is required in low rank. Theorem~\ref{thm:main} gives
+\[
+ F_{J^*}(h^2a_Z)=F_{hJ^*}(a_Z)\le F_{\Z^n}(a_Z)=\varepsilon.
+\]
+Strict decrease yields \eqref{eq:smoothing}, with equality precisely
+when $hJ^*\cong\Z^n$. Equivalently $J\cong c\Z^n$ for $c>0$ (then
+$h(J)=c$ by integer minors). Rank one follows directly as well.
+\end{proof}
+The comparison has no additive error. The equality examples fix the
+multiplier, not the largest possible error range.
+
+\begin{cor}[Euclidean covering, after LRR]
+For $\mu(J)=\sup_{z\in\spn J}\dist(z,J)$,
+\begin{equation}\label{eq:covering}
+ \mu(J)\le\sqrt{2e/\pi}\,\sqrt n\,h(J).
+\end{equation}
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{lem:lift} to $h(J)J^*$. The lift $Y$ is uniform modulo
+$Q=J/h(J)$, and the second derivative at zero in each unit direction
+in \eqref{eq:mgf} gives $\E\norm Y^2\le ne/(2\pi)$. For
+$d_Q(z)=\dist(z,Q)$ the triangle inequality on the quotient gives
+$d_Q(z)\le d_Q(z-Y)+d_Q(Y)$. The two right terms have equal means by
+translation and reflection invariance of the uniform law. Hence
+$d_Q(z)\le2\E d_Q(Y)\le2\sqrt{\E\norm Y^2}$. Rescale to $J$.
+\end{proof}
+This consequence is already implied by \cite[Theorem 1.2]{LRR}, which
+treats general convex bodies and for a Euclidean ball uses the mean norm
+of a standard Gaussian, at most $\sqrt n$.
+
+\section{A sharp near-unit count}\label{sec:shell}
+
+\subsection{Counting complementary bases}
+
+We now prove Theorem~\ref{thm:shell} directly, without any Gaussian
+estimate. We will show
+\begin{equation}\label{eq:count}
+ N_L(e^{\phi(u)})\le2(1+u)n\qquad(0<u\le1/20),
+\end{equation}
+and hence, uniformly in rank as $\delta\downarrow0$,
+\begin{equation}\label{eq:asymcount}
+ N_L(1+\delta)\le2n\left(1+(1+o(1))
+                         \frac{\delta}{\log(1/\delta)}\right).
+\end{equation}
+Since $\phi(u)<u\log(1+1/u)<1$, the squared cutoff is less than four.
+Along any lattice line the spacing is at least one, so at most one
+antipodal pair occurs. Choose one vector from each pair. If there are
+more than $(1+u)n$ chosen vectors, take an inclusion-minimal subset
+$A$ with size $m$ and rank $r$ satisfying $m>(1+u)r$. Here rank is the
+dimension of the real span. For every proper subset $B$,
+\begin{equation}\label{eq:density-set}
+ |B|\le(1+u)\rank B\le(m/r)\rank B.
+\end{equation}
+Deleting one element cannot lower rank, since $m-1>(1+u)(r-1)$.
+Therefore $m-1\le(1+u)r$. There are no parallel pairs, so $r\ge2$.
+With $k=m-r$ and $x=k/r$ we have
+\begin{equation}\label{eq:window}
+ u<x\le u+1/r\le0.55.
+\end{equation}
+
+Write the vectors in orthonormal coordinates in their span as the
+columns of an $r\times m$ matrix $X$. Let the rows of a $k\times m$
+matrix $Z$ form a basis of $\ker X$. For any column set $B$, restricting
+the kernel to coordinates in $B$ has nullity
+$|B^c|-\rank X_{B^c}$. Thus
+\[
+ \rank Z_B=|B|-r+\rank X_{B^c}\ge(k/m)|B|,
+\]
+using \eqref{eq:density-set} on the complement, with equality in the
+weaker density bound on all of $A$ when $B$ is empty. The span of any
+$j$ independent columns of $Z$ consequently contains at most $jm/k$
+columns. Counting successive choices gives at least
+\[
+ \prod_{j=0}^{k-1}(m-jm/k)=k!\,(m/k)^k
+\]
+ordered bases. A $k$-set indexes a basis of $Z$ exactly when no nonzero
+element of $\ker X$ is supported on its complement, that is, when the
+complement indexes a basis of $X$. Dividing by $k!$ gives at least
+$(m/k)^k$ bases of $X$.
+
+Each nonzero squared maximal minor of $X$ is at least one by weak
+stability in the span of the columns. Cauchy--Binet and the
+arithmetic--geometric mean inequality give
+\[
+ (m/k)^k\le\det(XX\trans)\le
+ \left(\frac{\tr(XX\trans)}r\right)^r
+ \le\left(\frac mr e^{\phi(u)}\right)^r.
+\]
+Taking logarithms and dividing by $r$ gives
+\begin{equation}\label{eq:phi}
+ \phi(x)=x\log(1+1/x)-\log(1+x)\le\phi(u).
+\end{equation}
+But $\phi'(x)=\log(1+1/x)-2/(1+x)$ and
+$\phi''(x)=(x-1)/(x(1+x)^2)<0$ for $0<x<1$. We have
+$\phi'(1/20)=\log21-40/21>0$ and $\phi(3/5)>\phi(1/20)$; the latter
+is the rational comparison
+$(8/3)^{12}/(8/5)^{20}>21/(21/20)^{20}$ after exponentiating twenty
+times the values. Thus $\phi$ increases up to $1/20$, and strict
+concavity between $u$ and $3/5$ gives $\phi(x)>\phi(u)$ throughout
+\eqref{eq:window}. This contradicts \eqref{eq:phi} and proves
+\eqref{eq:count}.
+
+On the increasing small branch choose $\phi(u)=\log(1+\delta)$.
+Since $\phi(u)=u\log(1/u)-u+O(u^2)$, we have
+$\delta\sim u\log(1/u)$ and $\log(1/\delta)\sim\log(1/u)$.
+This proves \eqref{eq:asymcount} with no rank dependence in the error.
+
+\subsection{Endpoint and sharpness}
+
+Let $P$ be projection in $\R^{n+1}$ onto $\mathbf1^\perp$, where
+$\mathbf1=(1,\ldots,1)$. Consider
+\begin{equation}\label{eq:example}
+ L_n=(n+1)^{1/(2n)}P\Z^{n+1}.
+\end{equation}
+The dual of $P\Z^{n+1}$ in that hyperplane is
+$A_n=\Z^{n+1}\cap\mathbf1^\perp$, by testing the projected coordinate
+vectors. Thus $L_n$ is normalized $A_n^*$. Stability also follows by
+normalization and duality from Bost and Chen's semistability result
+\cite[Proposition 1.11]{BC}; here is a direct proof.
+
+Lift any $k$ independent projected integer vectors to $v_1,\ldots,v_k$.
+The matrix $[\mathbf1,v_1,\ldots,v_k]$ has rank $k+1$ and at least
+$n+1-k$ nonzero maximal minors. Indeed choose a nonsingular row set.
+Each outside row is nonzero because its first entry is one, so it can
+replace a row with nonzero coefficient in its basis expansion, giving
+a distinct nonsingular row set. All minors are integral. By
+Cauchy--Binet the squared column volume is at least $n+1-k$; it equals
+$(n+1)\vol_k(Pv_1,\ldots,Pv_k)^2$ by projecting off the first column.
+After normalization every such squared volume is at least
+\[
+ (n+1)^{k/n}\frac{n+1-k}{n+1}\ge1.
+\]
+The logarithm is concave in $k$ and zero at $0,n$. For $k=n$, the
+first $n$ projected coordinate vectors generate since the last is minus
+their sum, and the augmented integer matrix has determinant of absolute
+value one. Thus $\det L_n=1$.
+
+For $n\ge2$ the $2(n+1)$ vectors $\pm(n+1)^{1/(2n)}Pe_j$ are distinct
+and have squared length $R_n=e^{\phi(1/n)}$. If $n\ge20$, the finite
+set of vectors strictly below $R_n$ fits inside a single closed window
+$e^{\phi(u)}$ with $u<1/n$ sufficiently close to $1/n$, by continuity
+and monotonicity. Its count is at most $2(1+u)n<2n+2$, and is even.
+We have proved
+\begin{equation}\label{eq:sharp}
+ N_L(R_n^-)\le2n,\qquad N_{L_n}(R_n)\ge2n+2\qquad(n\ge20).
+\end{equation}
+This finishes Theorem~\ref{thm:shell}. Finally
+$\log R_n=\log(n+1)/n-\log(1+1/n)$ gives
+$R_n-1=(\log n-1+o(1))/n$. Along $\delta=R_n-1$ we have
+$\delta/\log(1/\delta)\sim1/n$, so \eqref{eq:sharp} also matches the
+leading correction in \eqref{eq:asymcount}. The sharpness concerns
+counts, not a transition in Gaussian maximality.
+
+\section{Reproducible finite inequalities}\label{sec:cert}
+
+This section gives an integer-arithmetic specification of the finite
+checks used in the proofs. The accompanying \texttt{verify.py} implements
+it using only the Python standard library. No search over lattice shapes
+enters the proof. All finite decimals in inequalities denote exact
+rationals.
+
+\paragraph{Elementary functions.}
+For $x\ge0$ rational we enclose $e^{-x}$ in units of $U=10^{96}$.
+Choose the least integer $s\ge0$ with $y=x/2^s<1/8$. Starting with
+$l_0=h_0=U$, compute for $j=1,\ldots,61$
+\[
+ l_j=\lfloor l_{j-1}y/j\rfloor,\qquad
+ h_j=\lceil h_{j-1}y/j\rceil.
+\]
+Induction encloses $Uy^j/j!$. Form a lower sum through $61$ with
+$l_j$ on even terms and $-h_j$ on odd terms; form an upper sum through
+$60$ with $h_j$ on even terms and $-l_j$ on odd terms. The alternating
+series bounds give $0<L\le Ue^{-y}\le H$ for the resulting integers.
+Repeat $(L,H)\gets(\lfloor L^2/U\rfloor,\lceil H^2/U\rceil)$ exactly
+$s$ times. Write $q_-(x),q_+(x)$ for $L/U,H/U$ rounded outwards to
+the grid $10^{-18}\Z$. Inverting positive enclosures before grid
+rounding bounds $e^x$; test logarithm bounds by exponentiating.
+
+To bound $\pi$, put $\alpha=\arctan(1/5)$ and $\beta=\arctan(1/239)$.
+The addition formula gives $\tan(4\alpha)=120/119$ and
+$\tan(4\alpha-\beta)=1$. Since $0<4\alpha-\beta<4/5<\pi/2$,
+we get $\pi=16\alpha-4\beta$. At both arguments use the first $90$
+and $91$ terms of the alternating series for the arctangent, with
+terms $(-1)^j z^{2j+1}/(2j+1)$ starting at $j=0$. This gives
+\[
+ \begin{aligned}
+ 3.14159&<\pi<3.14160,&2.71828&<e<2.71829,\\
+ 0.693147&<\log2<0.693148,&1.098612&<\log3<1.098613.
+ \end{aligned}
+\]
+Together with $S=\sum_{j=1}^8(3^j-1)^{-1}$ these suffice for
+\eqref{eq:coefficient}. The same exponential rule verifies the elementary
+inequalities in Sections~\ref{sec:fixed}--\ref{sec:joint} and
+\ref{sec:shell}. In particular, substitute $q_+(5)$ into both functions
+in \eqref{eq:majorants} and bound the two exponentials in the large-$a$
+case from below. For the rank-$27$ check use the lower bound for $\pi$
+in $q_+$ and the upper bound for $\pi$ in the subtracted term.
+
+\paragraph{Certificate for the central interval.}
+The following loop uses exact rational operations after the outward
+rounding. The comparison uses $q_-$ only for the lower bound on the
+integer first shell.
+\begin{quote}
+\begin{tabbing}
+\quad\=\quad\=\kill
+For $k=628,\ldots,999$:\\
+\> $x\gets k/200$, $y\gets(k+1)/200$, $b\gets 9.869/y$.\\
+\> $p\gets q_+(x)$, $q\gets q_+(b)$, $r\gets q_-(y)$.\\
+\> Check $0<p,q\le0.14$ and $r>0$.\\
+\> For $n\in\{2,26\}$:\\
+\>\> $D\gets 1-(1+2r)^{-n}-T(p)\big((n-1)(T(q)+1/b)+M(q)\big)$.\\
+\>\> Check $10^7 D>29174$.
+\end{tabbing}
+\end{quote}
+The minima over the $372$ intervals are as follows; the last column
+reports strict rational lower bounds, not rounded point evaluations.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Rank & Minimizing $k$ & Lower bound for $D$ \\
+\midrule
+2 & 999 & $0.0029174$ \\
+26 & 628 & $0.0095442$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Concavity in rank makes these $744$ endpoint comparisons sufficient.
+The implementation also checks all $9{,}300$ integer-rank cells. The
+other rational fixtures, high-precision decimal diagnostics and fixed
+sample replay in the accompanying program are consistency checks, not
+substitutes for the proofs of the universal or asymptotic assertions.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng take responsibility for the content of the paper,
+including the mathematical arguments and the verification code.
+An AI assistant (OpenAI Codex) contributed to proof checking,
+verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{HMTVZ}
+\raggedright
+\bibitem[Bi]{Bi}
+P. Bizeul. Optimal $MM^*$ bounds for convex bodies.
+Preprint, 2026. \arxiv{2607.29458}.
+
+\bibitem[BL]{BL}
+M. F. Bollauf and H.-Y. Lin. On the smoothing parameter of unimodular
+lattices. Preprint, 2024, revised December 10, 2026. \arxiv{2403.16932}.
+
+\bibitem[BC]{BC}
+J.-B. Bost and H. Chen. Concerning the semistability of tensor products
+in Arakelov geometry. \emph{J. Math. Pures Appl.} \textbf{99} (2013),
+436--488. \doi{10.1016/j.matpur.2012.09.009}. \arxiv{1203.0216}.
+
+\bibitem[DR]{DR}
+D. Dadush and O. Regev. Towards strong reverse Minkowski-type inequalities
+for lattices. In \emph{57th IEEE Symposium on Foundations of Computer
+Science (FOCS)}, 2016, 447--456. Full text posted June 22, 2016.
+\arxiv{1606.06913}.
+
+\bibitem[ERS]{ERS}
+Y. Eisenberg, O. Regev and N. Stephens-Davidowitz. A tight reverse
+Minkowski inequality for the Epstein zeta function. 2022.
+\arxiv{2201.05201}.
+
+\bibitem[HMTVZ]{HMTVZ}
+A. Heimendahl, A. Marafioti, A. Thiemeyer, F. Vallentin and
+M. C. Zimmermann. Critical even unimodular lattices in the Gaussian
+core model. \emph{Int. Math. Res. Not.} \textbf{2023} (2023),
+5352--5396. \doi{10.1093/imrn/rnac164}. \arxiv{2105.07868}.
+
+\bibitem[Ka]{Kapre}
+S. Kapre. \href{https://github.com/sarveshkapre/discoveries/blob/768865e0ca1cf5c34e5e90e7a36a10cc64680325/solves/tree-packing-theta/paper.tex}{A Gaussian mass cutoff for the root lattice}.
+Manuscript, December 15, 2026. Accompanying proofs and reproduction
+code, Zenodo. \doi{10.5281/zenodo.25269269}.
+
+\bibitem[K1]{Kshell}
+S. D. Kominers. Equality in a reverse Minkowski shell bound for integral
+lattices via spherical designs. Preprint, 2026. \arxiv{2605.25126}.
+
+\bibitem[K2]{Kno}
+S. D. Kominers. Saturation and no-go theorems for scalar Poisson
+certificates of Gaussian mass maximality. Preprint, 2026.
+\arxiv{2605.26803}.
+
+\bibitem[K3]{Krank}
+S. D. Kominers. A sharp reverse Minkowski inequality for the Gaussian
+mass of integral unimodular lattices through rank 32. Preprint, 2026.
+\arxiv{2606.01347}.
+
+\bibitem[K4]{Kcode}
+S. D. Kominers. Majorization and Gaussian-mass maximality for
+Construction-A lattices from binary self-dual codes. Preprint, 2026.
+\arxiv{2606.03482}.
+
+\bibitem[LRR]{LRR}
+B. Letwin, V. Reis and T. Rothvoss. Strongly log-concave measures and
+lattices. Preprint, October 21, 2026, revised October 23, 2026.
+\href{https://arxiv.org/abs/2610.29238v2}{arXiv:2610.29238}.
+
+\bibitem[MR]{MR}
+D. Micciancio and O. Regev. Worst-case to average-case reductions based on
+Gaussian measures. \emph{SIAM J. Comput.} \textbf{37} (2007), 267--302.
+\doi{10.1137/S0097539705447360}.
+
+\bibitem[PP]{PP}
+G. Paouris and R. Pathak. Optimal mean width and metric entropy estimates
+for convex bodies. Preprint, 2026. \arxiv{2607.29522}.
+
+\bibitem[RS1]{Shift}
+O. Regev and N. Stephens-Davidowitz. An inequality for Gaussians on
+lattices. \emph{SIAM J. Discrete Math.} \textbf{31} (2017), 749--757.
+\doi{10.1137/15M1052226}. \arxiv{1502.04796}.
+
+\bibitem[RS2]{RS}
+O. Regev and N. Stephens-Davidowitz. A reverse Minkowski theorem.
+In \emph{49th ACM Symposium on Theory of Computing (STOC)}, 2017,
+941--953. \doi{10.1145/3055399.3055434}. Expanded in \emph{Ann. of Math.}
+\textbf{199} (2024), 1--49. \doi{10.4007/annals.2024.199.1.1}.
+Numbering follows \href{https://arxiv.org/abs/1611.05979v6}{arXiv:1611.05979}.
+
+\bibitem[RS3]{Int}
+O. Regev and N. Stephens-Davidowitz. A simple proof of a reverse
+Minkowski theorem for integral lattices. \emph{J. Number Theory}
+\textbf{279} (2026), 256--266. \arxiv{2306.03697}.
+
+\bibitem[SW1]{SWV}
+U. Shapira and B. Weiss. A volume estimate for the set of stable
+lattices. \emph{C. R. Math.} \textbf{352} (2014), 875--879.
+\arxiv{1408.1248}.
+
+\bibitem[SW2]{SW}
+U. Shapira and B. Weiss. Stable lattices and the diagonal group.
+\emph{J. Eur. Math. Soc.} \textbf{18} (2016), 1753--1767.
+\arxiv{1609.08481}.
+
+\bibitem[SDS]{SDS}
+M. Shi, X. Dai and P. Sol\'e. Gaussian mass inequalities for lattices.
+Preprint, November 15, 2026, revised December 2, 2026.
+\arxiv{2611.19749}.
+\end{thebibliography}
+\end{document}

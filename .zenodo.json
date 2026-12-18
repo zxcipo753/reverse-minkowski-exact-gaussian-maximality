@@ -1,0 +1,27 @@
+{
+  "title": "Self-Contained Exact Gaussian Mass Maximality for Stable Lattices at Logarithmic Widths and Through Rank 26",
+  "version": "1.0.0",
+  "publication_date": "2026-12-18",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "A manuscript and standalone verification code for exact Gaussian mass comparison on real weakly stable lattices. The paper gives explicit logarithmic and reciprocal exponent ranges, an all-width result through rank 26, a determinant-normalized smoothing comparison and a sharp near-unit counting window. The verification code separates rational certificates from sampled and high-precision diagnostics. Correspondence: Qian Peng (qianpeng@student.unimelb.edu.au).",
+  "keywords": [
+    "geometry of numbers",
+    "stable lattices",
+    "Gaussian mass",
+    "reverse Minkowski inequality",
+    "smoothing parameter"
+  ]
+}

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the manuscript using the preferred citation below."
 type: software
 title: "Self-Contained Exact Gaussian Mass Maximality for Stable Lattices at Logarithmic Widths and Through Rank 26"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-18"
 authors:
   - given-names: Peiwei
@@ -31,7 +31,7 @@ preferred-citation:
       email: qianpeng@student.unimelb.edu.au
   year: 2026
   date-released: "2026-12-18"
-  version: "1.0.0"
+  version: "1.1.0"
 keywords:
   - geometry of numbers
   - stable lattices

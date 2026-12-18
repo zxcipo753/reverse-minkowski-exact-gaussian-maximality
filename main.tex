@@ -153,14 +153,18 @@ stable rank-$n$ lattice has $N_L(R_n)\ge2n+2$.
 
 \subsection{Precedents and distinctions}
 
-Dadush and Regev proposed the Reverse Minkowski Conjecture on June 22,
-2016 \cite[Conjectures 1.1 and 3.1]{DR}. Their formulation asks for
-polylogarithmic control of determinant-normalized smoothing, equivalently
-a counting estimate. Pointwise domination by $\Z^n$ for every exponent
-is a stronger question. Regev and Stephens-Davidowitz (RSD) explicitly
-posed it in their reverse Minkowski work, first presented at STOC 2017
-\cite[Theorems 1.2, 1.6 and Section 7]{RS}. They proved the bounded-mass
-theorem and exact maximality at both extreme widths. Their boundary
+Regev and Stephens-Davidowitz (RSD) \cite[Section 1.4]{RS} attribute the
+reverse Minkowski conjecture to Daniel Dadush (private communication,
+2012). Dadush and Regev gave a formal treatment in their paper posted
+June 22, 2016 \cite[Conjectures 1.1 and 3.1]{DR}. RSD proved the
+conjectured polylogarithmic bound for determinant-normalized smoothing,
+equivalently a counting estimate. Section~1.2 of their November 18, 2016
+preprint already asks the stronger question: does $\Z^n$ maximize the
+Gaussian sum at \emph{every} width? Their work appeared at STOC 2017
+and in expanded form in the \emph{Annals of Mathematics} in 2024.
+
+Besides the bounded-mass theorem, RSD proved exact maximality at both
+extreme widths \cite[Theorems 1.2, 1.6 and Section 7]{RS}. Their boundary
 argument builds on Shapira and Weiss's approach to stable lattices and
 local extrema in a covering problem \cite{SW,SWV}. The two classical
 tails cover all exponents when $(n+2)/2\le\pi$, hence through rank four.
@@ -1329,11 +1333,14 @@ $l_0=h_0=U$, compute for $j=1,\ldots,61$
 Induction encloses $Uy^j/j!$. Form a lower sum through $61$ with
 $l_j$ on even terms and $-h_j$ on odd terms; form an upper sum through
 $60$ with $h_j$ on even terms and $-l_j$ on odd terms. The alternating
-series bounds give $0<L\le Ue^{-y}\le H$ for the resulting integers.
+series bounds enclose $Ue^{-y}$. Intersect this interval with $[0,U]$
+to obtain $[L,H]$: rounding the positive terms up can otherwise give an
+upper endpoint above $U$ for small $y$.
 Repeat $(L,H)\gets(\lfloor L^2/U\rfloor,\lceil H^2/U\rceil)$ exactly
 $s$ times. Write $q_-(x),q_+(x)$ for $L/U,H/U$ rounded outwards to
-the grid $10^{-18}\Z$. Inverting positive enclosures before grid
-rounding bounds $e^x$; test logarithm bounds by exponentiating.
+the grid $10^{-18}\Z$. For large $x$ the final $L$ can be zero. Only
+when $L>0$ do we invert, using $[U/H,U/L]$ before grid rounding to
+bound $e^x$. Test logarithm bounds by exponentiating.
 
 To bound $\pi$, put $\alpha=\arctan(1/5)$ and $\beta=\arctan(1/239)$.
 The addition formula gives $\tan(4\alpha)=120/119$ and
@@ -1365,7 +1372,7 @@ integer first shell.
 For $k=628,\ldots,999$:\\
 \> $x\gets k/200$, $y\gets(k+1)/200$, $b\gets 9.869/y$.\\
 \> $p\gets q_+(x)$, $q\gets q_+(b)$, $r\gets q_-(y)$.\\
-\> Check $0<p,q\le0.14$ and $r>0$.\\
+\> Check $by=9869/1000$, $0<p,q\le0.14$ and $r>0$.\\
 \> For $n\in\{2,26\}$:\\
 \>\> $D\gets 1-(1+2r)^{-n}-T(p)\big((n-1)(T(q)+1/b)+M(q)\big)$.\\
 \>\> Check $10^7 D>29174$.
@@ -1384,15 +1391,58 @@ Rank & Minimizing $k$ & Lower bound for $D$ \\
 \end{tabular}
 \end{center}
 Concavity in rank makes these $744$ endpoint comparisons sufficient.
-The implementation also checks all $9{,}300$ integer-rank cells. The
-other rational fixtures, high-precision decimal diagnostics and fixed
-sample replay in the accompanying program are consistency checks, not
-substitutes for the proofs of the universal or asymptotic assertions.
+The program checks that $q_+-H/U$ and $L/U-q_-$, as applicable, lie in
+$[0,10^{-18})$. It records the evaluated pairs $(k,n)$ and checks that
+each element of $\{628,\ldots,999\}\times\{2,\ldots,26\}$ occurs once:
+$9{,}300$ cells in all, including the $744$ endpoints.
+
+\paragraph{Supplementary computations.}
+The following checks are not used in the proofs. For the uniform interval
+the program samples eight positive frequencies (negative ones by symmetry)
+through degree $43$. Only frequencies $1$ and $2$ reach the cutoff in
+Proposition~\ref{prop:one}, at degrees $8$ and $34$, each at three radii.
+Exact monomial interpolation tests the eight-node jets at orders $1,2,3,8$
+and the coefficients of $(P(1)-P)/(1-z)$. Finite differences test the
+scalar reference term in \eqref{eq:jointsecond}, not the Hessian at an
+unknown maximizing lattice. In the large-rank decimal tests, if a log
+ratio $d$ is below $-1000$, the omitted correction $\log(1+e^d)$ is less
+than $10^{-430}$. We compare the gap directly with this bound, checking
+that subtraction is exact for the stored operands. These decimal tests
+do not enclose all truncation and rounding errors.
+
+The named examples give $364$ comparisons on $26$ labels, or $360$
+distinct label--exponent pairs. Samples involving $\pi$ or logarithms
+use rational surrogates. The accompanying \texttt{README.md} describes
+the coordinate models, their covolumes and the series computations.
+The comparisons assume the indicated series through squared length $180$;
+they do not certify stability of the normalized examples.
+
+\paragraph{Tails in the examples.}
+For the integer reference, $q=e^{-a}<1/2$, so the omitted one-dimensional
+tail is at most $2q^{144}/(1-q)<4q^{144}$. The two omitted rays of each
+shifted progression start at distance at least $12$ with gaps at least
+one, giving the same bound. For a rank-$r$ model with spacing at least
+one and integral squared lengths before normalization, disjoint balls of
+radius $1/2$ bound shell $j$ by $C_j=(1+2\sqrt j)^r$. For these models
+we check that $q=\exp(-a(\det L)^{-2/r})<1/3$. For $j\ge181$ and $r\le64$
+the ratio of successive $C_j q^j$ is at most $q e^{r/(2j)}<(1/3)(3/2)=1/2$.
+Since $C_{181}\le29^r$, the tail is at most $2\cdot29^r q^{181}$.
+
+For symmetric Gram matrices of rank two or three the refinement test
+requires $G\ge I/2$, not stability. We check that all principal minors
+of $2G-I$ are nonnegative. On the coordinate shells
+$\norm z^2=j\ge J\ge2$ use $C_j e^{-aj/2}$ instead. The ratio is at most
+$e^{3/4-3.14/2}<1/2$ for $a\ge3.14$, so twice the first bound suffices.
+For example, $i^2+ij+j^2+4k^2/3$ meets this spectral bound and has
+determinant and minimum one, but its first two coordinates span a
+sublattice of covolume $\sqrt3/2$.
+Only disjoint intervals give a strict comparison; in particular, the
+identity matrix gives overlap, not a numerical proof of equality.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng take responsibility for the content of the paper,
 including the mathematical arguments and the verification code.
-An AI assistant (OpenAI Codex) contributed to proof checking,
+An AI assistant (Antigravity) contributed to proof checking,
 verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{HMTVZ}
@@ -1413,7 +1463,7 @@ in Arakelov geometry. \emph{J. Math. Pures Appl.} \textbf{99} (2013),
 \bibitem[DR]{DR}
 D. Dadush and O. Regev. Towards strong reverse Minkowski-type inequalities
 for lattices. In \emph{57th IEEE Symposium on Foundations of Computer
-Science (FOCS)}, 2016, 447--456. Full text posted June 22, 2016.
+Science (FOCS)}, 2016, 447--456. Preprint posted June 22, 2016.
 \arxiv{1606.06913}.
 
 \bibitem[ERS]{ERS}
@@ -1472,6 +1522,7 @@ lattices. \emph{SIAM J. Discrete Math.} \textbf{31} (2017), 749--757.
 
 \bibitem[RS2]{RS}
 O. Regev and N. Stephens-Davidowitz. A reverse Minkowski theorem.
+\href{https://arxiv.org/abs/1611.05979v1}{Preprint posted November 18, 2016}.
 In \emph{49th ACM Symposium on Theory of Computing (STOC)}, 2017,
 941--953. \doi{10.1145/3055399.3055434}. Expanded in \emph{Ann. of Math.}
 \textbf{199} (2024), 1--49. \doi{10.4007/annals.2024.199.1.1}.
